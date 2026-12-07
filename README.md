@@ -22,7 +22,7 @@ This repository contains all packages needed to bring up the robot, control its 
 
 ## Prerequisites
 
-- Ubuntu 22.04 (PREEMPT_RT kernel)
+- Ubuntu 24.04
 - ROS 2 Jazzy
 - `ros2_control` / `ros2_controllers`
 - `diff_drive_controller`, `joint_state_broadcaster`
