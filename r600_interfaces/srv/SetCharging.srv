@@ -1,0 +1,4 @@
+bool charging
+---
+bool success
+string message

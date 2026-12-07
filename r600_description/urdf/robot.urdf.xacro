@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="r600">
+    <xacro:include filename="$(find r600_description)/urdf/r600.urdf.xacro" />
+    <xacro:include filename="$(find r600_description)/urdf/r600_ros2_control.urdf.xacro" />
+
+    <xacro:insert_r600 />
+
+    <xacro:insert_ros2_control />
+</robot>

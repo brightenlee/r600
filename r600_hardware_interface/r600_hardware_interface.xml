@@ -1,0 +1,9 @@
+<library path="r600_hardware_interface">
+    <class name="r600_hardware_interface/R600SystemHardwareInterface"
+        type="r600_hardware_interface::R600SystemHardwareInterface"
+        base_class_type="hardware_interface::SystemInterface">
+        <description>
+            Hardware interface package for CAN-based motor driver communication and motor control
+        </description>
+    </class>
+</library>

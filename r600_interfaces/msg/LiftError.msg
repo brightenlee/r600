@@ -1,0 +1,9 @@
+uint8 NONE=0
+uint8 COMMUNICATION=1
+uint8 TIMEOUT=2
+uint8 ALARM=3
+uint8 CANCELED=4
+uint8 SENSOR=5
+uint8 TRAVEL=6
+uint8 NOT_READY=7
+uint8 ESTOP=8

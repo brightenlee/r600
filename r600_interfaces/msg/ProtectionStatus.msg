@@ -1,0 +1,9 @@
+bool over_voltage
+bool under_voltage
+bool charging_over_temperature
+bool charging_low_temperature
+bool discharging_over_temperature
+bool discharging_low_temperature
+bool charging_over_current
+bool discharging_over_current
+bool short_circuit

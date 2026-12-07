@@ -1,0 +1,8 @@
+uint8 UP=1
+uint8 DOWN=2
+uint8 command
+---
+bool success
+uint8 error
+string message
+---

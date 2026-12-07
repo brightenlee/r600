@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>r600_bringup</name>
+  <version>0.0.0</version>
+  <description>Launch files and configuration for the R600</description>
+  <maintainer email="shlee@roas.co.kr">Brighten Lee</maintainer>
+  <license>Apache License 2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>diff_drive_controller</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>twist_mux</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <exec_depend>sick_safetyscanners2</exec_depend>
+  <exec_depend>realsense2_camera</exec_depend>
+
+  <exec_depend>code_reader_driver</exec_depend>
+  <exec_depend>r600_control_board</exec_depend>
+  <exec_depend>r600_description</exec_depend>
+  <exec_depend>r600_hardware_interface</exec_depend>
+  <exec_depend>r600_lift_driver</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,77 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    r600_base_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+r600_base_controller:
+  ros__parameters:
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+
+    wheel_separation: 0.610
+    wheel_radius: 0.0825
+
+    wheel_separation_multiplier: 1.0
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+
+    pose_covariance_diagonal:
+      [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    twist_covariance_diagonal:
+      [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+
+    open_loop: false
+    position_feedback: true
+    enable_odom_tf: true
+
+    cmd_vel_timeout: 0.25
+    publish_limited_velocity: false
+    velocity_rolling_window_size: 10
+    publish_rate: 100.0
+
+    linear.x.has_velocity_limits: true
+    linear.x.has_acceleration_limits: true
+    linear.x.has_jerk_limits: false
+    linear.x.max_velocity: 1.9
+    linear.x.min_velocity: -1.9
+    linear.x.max_acceleration: 1.0
+    linear.x.max_deceleration: -1.0
+
+    angular.z.has_velocity_limits: true
+    angular.z.has_acceleration_limits: true
+    angular.z.has_jerk_limits: false
+    angular.z.max_velocity: 3.5
+    angular.z.min_velocity: -3.5
+    angular.z.max_acceleration: 2.5
+    angular.z.max_deceleration: -2.5
+
+twist_mux:
+  ros__parameters:
+    use_stamped: true
+    topics:
+      joystick:
+        topic: teleop/cmd_vel
+        timeout: 0.5
+        priority: 150
+      navigation:
+        topic: navigation/cmd_vel
+        timeout: 0.5
+        priority: 50
+      external:
+        topic: cmd_vel
+        timeout: 0.5
+        priority: 10
+
+    locks:
+      pause:
+        topic: pause
+        timeout: 0.0
+        priority: 100

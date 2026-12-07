@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="insert_r600">
+        <xacro:property name="ground_clearance" value="0.025" />
+
+        <link name="base_footprint" />
+
+        <link name="base_link" />
+
+        <joint name="base_link_joint" type="fixed">
+            <parent link="base_footprint" />
+            <child link="base_link" />
+            <origin xyz="0 0 ${ground_clearance}" rpy="0 0 0" />
+        </joint>
+
+        <link name="left_wheel_link" />
+
+        <joint name="left_wheel_joint" type="continuous">
+            <parent link="base_link" />
+            <child link="left_wheel_link" />
+            <origin xyz="0 0.305 ${0.0825 - ground_clearance}" />
+            <axis xyz="0 1 0" />
+        </joint>
+
+        <link name="right_wheel_link" />
+
+        <joint name="right_wheel_joint" type="continuous">
+            <parent link="base_link" />
+            <child link="right_wheel_link" />
+            <origin xyz="0 -0.305 ${0.0825 - ground_clearance}" />
+            <axis xyz="0 1 0" />
+        </joint>
+
+        <link name="front_lidar_link" />
+
+        <joint name="front_lidar_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="front_lidar_link" />
+            <origin xyz="0.37502 0 ${0.22043 - ground_clearance}" rpy="0 0 0" />
+        </joint>
+
+        <link name="rear_lidar_link" />
+
+        <joint name="rear_lidar_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="rear_lidar_link" />
+            <origin xyz="-0.36752 0 ${0.22043 - ground_clearance}" rpy="0 0 ${pi}" />
+        </joint>
+
+        <link name="imu_link" />
+
+        <joint name="imu_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="imu_link" />
+            <origin xyz="-0.214 0.19 0" rpy="0 0 0" />
+        </joint>
+
+        <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro" />
+
+        <xacro:sensor_d435 parent="base_link" use_nominal_extrinsics="false" add_plug="false"
+            use_mesh="true">
+            <origin xyz="0.44610 0 ${0.07062 - ground_clearance}" rpy="0 ${radians(-29)} 0" />
+        </xacro:sensor_d435>
+    </xacro:macro>
+</robot>

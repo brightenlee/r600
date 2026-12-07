@@ -1,0 +1,18 @@
+uint8 NONE=0
+uint8 RED=1
+uint8 GREEN=2
+uint8 BLUE=3
+uint8 WHITE=4
+uint8 YELLOW=5
+uint8 PURPLE=6
+uint8 CYAN=7
+uint8 color
+
+uint8 LED_OFF=1
+uint8 LED_ON=2
+uint8 BLINK=4
+uint8 DIMMING=8
+uint8 mode
+---
+bool success
+string message
