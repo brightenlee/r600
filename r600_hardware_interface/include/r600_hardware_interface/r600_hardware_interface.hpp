@@ -25,7 +25,6 @@
 #include <limits>
 #include <memory>
 #include <mutex>
-#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -142,12 +141,11 @@ public:
    * \param map_index Mapping Parameter object (e.g., 0x1600 RPDO1, 0x1A00 TPDO1)
    * \param cob_base COB-ID base; OR'd with node_id to form the PDO COB-ID
    * \param entries 32-bit mapping entries built via pdo_map_entry()
-   * \param transmission_type PDO transmission type (e.g., 0x01 = sync, 0xFF = async); std::nullopt keeps the
-   *        drive's current value
+   * \param transmission_type PDO transmission type (e.g., 0x01 = sync, 0xFF = async)
    * \return true if every SDO in the sequence succeeded
    */
   bool map_pdo(uint16_t node_id, uint16_t comm_index, uint16_t map_index, uint32_t cob_base,
-               const std::vector<uint32_t>& entries, std::optional<uint8_t> transmission_type);
+               const std::vector<uint32_t>& entries, uint8_t transmission_type);
 
   /**
    * \brief Pack a PDO mapping entry: idx(16) | sub(8) | bits(8)

@@ -422,7 +422,7 @@ R600SystemHardwareInterface::on_configure([[maybe_unused]] const rclcpp_lifecycl
       pdo_map_entry(0x6040, 0x00, 16),  // Control Word (0x6040:00, 16bit)
       pdo_map_entry(0x60FF, 0x00, 32)   // Target Velocity (0x60FF:00, 32bit)
     };
-    if (!map_pdo(node_id, 0x1400, 0x1600, 0x200, rpdo1_entries, std::nullopt))
+    if (!map_pdo(node_id, 0x1400, 0x1600, 0x200, rpdo1_entries, 0xFF))
     {
       close_sockets();
       return hardware_interface::CallbackReturn::ERROR;
@@ -1257,8 +1257,7 @@ bool R600SystemHardwareInterface::set_sdo(uint16_t node_id, uint16_t index, uint
 }
 
 bool R600SystemHardwareInterface::map_pdo(uint16_t node_id, uint16_t comm_index, uint16_t map_index, uint32_t cob_base,
-                                          const std::vector<uint32_t>& entries,
-                                          std::optional<uint8_t> transmission_type)
+                                          const std::vector<uint32_t>& entries, uint8_t transmission_type)
 {
   // Disable
   if (!set_sdo(node_id, comm_index, 0x01, 0x80000000 | (cob_base + node_id), 4, "PDO COB-ID disable"))
@@ -1280,7 +1279,7 @@ bool R600SystemHardwareInterface::map_pdo(uint16_t node_id, uint16_t comm_index,
     return false;
 
   // Set transmission type
-  if (transmission_type && !set_sdo(node_id, comm_index, 0x02, *transmission_type, 1, "PDO transmission type"))
+  if (!set_sdo(node_id, comm_index, 0x02, transmission_type, 1, "PDO transmission type"))
     return false;
 
   // Enable
