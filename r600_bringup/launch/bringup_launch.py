@@ -15,8 +15,6 @@ robot_subtype = os.getenv("ROBOT_SUBTYPE", "AGV").lower()
 has_code_reader = os.getenv("HAS_CODE_READER", "False").lower() == "true"
 
 has_lift = os.getenv("HAS_LIFT", "False").lower() == "true"
-lift_speed = int(os.getenv("LIFT_SPEED", 1500))
-lift_acceleration = int(os.getenv("LIFT_ACCELERATION", 3000))
 
 
 def generate_launch_description():
@@ -54,9 +52,9 @@ def generate_launch_description():
         parameters=[
             {
                 "port": "/dev/ttyS0",
-                "lift_speed": lift_speed,
-                "lift_acceleration": lift_acceleration,
-                "stop_deceleration": lift_acceleration,
+                "lift_speed": 1500,
+                "lift_acceleration": 3000,
+                "stop_deceleration": 4500,
                 "max_travel_revolutions": 110.0,
             }
         ],
