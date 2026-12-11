@@ -82,7 +82,7 @@ def generate_launch_description():
 
     nodes = [
         imu_node,
-        lidar_node("front", "192.168.99.11", 250.0),
+        lidar_node("front", "192.168.99.11", 245.0),
         lidar_node("rear", "192.168.99.12", 180.0),
         realsense_launch,
     ]
