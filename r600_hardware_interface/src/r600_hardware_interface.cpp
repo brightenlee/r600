@@ -21,7 +21,6 @@ constexpr double ENCODER_RESOLUTION = 10000.0;
 constexpr double INTERNAL_SCALE = ENCODER_RESOLUTION * 512.0 / 1875.0;
 constexpr double GEAR_RATIO = 9.0;
 constexpr double WHEEL_RADIUS = 0.0825;
-constexpr int32_t MAX_ENCODER_VALUE = static_cast<int32_t>(ENCODER_RESOLUTION * GEAR_RATIO);
 constexpr double WHEEL_DIRECTION[2] = { 1.0, -1.0 };
 constexpr double CURRENT_DEC_PER_ARMS = 2048.0 / 40.0;
 
@@ -778,12 +777,7 @@ hardware_interface::return_type R600SystemHardwareInterface::read([[maybe_unused
         }
         else
         {
-          int32_t diff = encoder - previous_encoder_values_[i];
-          if (diff > MAX_ENCODER_VALUE / 2)
-            diff -= MAX_ENCODER_VALUE;
-          else if (diff < -MAX_ENCODER_VALUE / 2)
-            diff += MAX_ENCODER_VALUE;
-
+          const int32_t diff = static_cast<int32_t>(encoder_raw - static_cast<uint32_t>(previous_encoder_values_[i]));
           delta = static_cast<double>(diff) / ENCODER_RESOLUTION / GEAR_RATIO * (2.0 * M_PI) * WHEEL_DIRECTION[i];
           previous_encoder_values_[i] = encoder;
         }
